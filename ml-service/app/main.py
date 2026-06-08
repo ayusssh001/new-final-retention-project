@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.routers import prediction, upload, chatbot, dynamic_training
+from app.routers.mock_backend import router as mock_backend_router
 from app.services.rag_service import build_knowledge_base
 
 app = FastAPI(
@@ -21,6 +22,7 @@ app.include_router(prediction.router)
 app.include_router(upload.router)
 app.include_router(chatbot.router)
 app.include_router(dynamic_training.router)
+app.include_router(mock_backend_router)
 
 @app.on_event("startup")
 async def startup():
